@@ -10,15 +10,19 @@
       background:#f0f0f0; text-align:center;
       padding:40px 20px; }
     h1 { color:#2c3e50; }
+    p { color:#666; }
     input { padding:12px; width:80%;
       border:1px solid #ccc; border-radius:8px;
       font-size:1rem; }
     button { padding:12px 20px;
       background:#27ae60; color:#fff;
       border:none; border-radius:8px;
-      margin-top:10px; font-size:1rem; }
+      margin-top:10px; margin-right:5px;
+      font-size:1rem; }
     #result { margin-top:20px;
       font-size:1.2rem; color:#333; }
+    #hist { font-size:.8rem; color:#999;
+      margin-top:15px; }
     footer { margin-top:40px;
       color:#999; font-size:.85rem; }
   </style>
@@ -26,25 +30,46 @@
 <body>
   <h1>Dico FR → EN</h1>
   <p>par Sir Frenchyx</p>
-  <input id="mot" placeholder="Tape un mot...">
+  <input id="mot"
+    placeholder="Tape un mot...">
   <br>
   <button onclick="traduire()">Traduire</button>
+  <button onclick="copier()">Copier</button>
+  <button onclick="ecouter()">🔊</button>
   <p id="result"></p>
+  <p id="hist"></p>
   <script>
-    const dico = {
-      "bonjour":"hello",
-      "merci":"thank you",
-      "chat":"cat",
-      "chien":"dog",
-      "maison":"house"
-    };
-    function traduire() {
-      const mot = document.getElementById("mot")
-        .value.toLowerCase().trim();
+    let historique = [];
+    async function traduire() {
+      const mot = document
+        .getElementById("mot").value.trim();
+      const res = document
+        .getElementById("result");
+      res.textContent = "⏳ ...";
+      try {
+        const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(mot) + "&langpair=fr|en";
+        const r = await fetch(url);
+        const data = await r.json();
+        const trad = data.responseData.translatedText;
+        res.textContent = trad.startsWith("MYMEMORY")
+          ? "❌ Erreur"
+          : "✅ " + trad;
+        historique.push(mot + " → " + trad);
+        document.getElementById("hist").textContent = historique.slice(-3).join(" | ");
+      } catch(e) {
+        res.textContent = "❌ Pas de connexion";
+      }
+    }
+    function copier() {
       const res = document.getElementById("result");
-      res.textContent = dico[mot]
-        ? "✅ " + dico[mot]
-        : "❌ Mot introuvable";
+      navigator.clipboard.writeText(res.textContent);
+      res.textContent = "📋 Copié !";
+    }
+    function ecouter() {
+      const res = document.getElementById("result");
+      const u = new SpeechSynthesisUtterance(res.textContent);
+      u.lang = "en-US";
+      speechSynthesis.speak(u);
     }
   </script>
   <footer>
