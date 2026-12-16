@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+  <title>Sir Frenchyx | Dico FR-EN</title>
+  <style>
+    body { font-family:sans-serif;
+      background:#f0f0f0; text-align:center;
+      padding:40px 20px; }
+    h1 { color:#2c3e50; }
+    input { padding:12px; width:80%;
+      border:1px solid #ccc; border-radius:8px;
+      font-size:1rem; }
+    button { padding:12px 20px;
+      background:#27ae60; color:#fff;
+      border:none; border-radius:8px;
+      margin-top:10px; font-size:1rem; }
+    #result { margin-top:20px;
+      font-size:1.2rem; color:#333; }
+    footer { margin-top:40px;
+      color:#999; font-size:.85rem; }
+  </style>
+</head>
+<body>
+  <h1>Dico FR → EN</h1>
+  <p>par Sir Frenchyx</p>
+  <input id="mot" placeholder="Tape un mot...">
+  <br>
+  <button onclick="traduire()">Traduire</button>
+  <p id="result"></p>
+  <script>
+    const dico = {
+      "bonjour":"hello",
+      "merci":"thank you",
+      "chat":"cat",
+      "chien":"dog",
+      "maison":"house"
+    };
+    function traduire() {
+      const mot = document.getElementById("mot")
+        .value.toLowerCase().trim();
+      const res = document.getElementById("result");
+      res.textContent = dico[mot]
+        ? "✅ " + dico[mot]
+        : "❌ Mot introuvable";
+    }
+  </script>
+  <footer>
+    © 2026 Sir Frenchyx
+    · <a href="mailto:leplusmalincyber@proton.me">Contact</a>
+  </footer>
+</body>
+</html>   
